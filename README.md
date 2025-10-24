@@ -1,14 +1,18 @@
 # 🎓 Multi-Agent Reinforcement Learning Chess System
 
-A comprehensive chess AI system featuring three specialized neural network agents coordinated by an Arbiter, with an interactive Pygame GUI that visualizes legal moves to help beginners learn chess.
+A comprehensive chess AI system featuring three specialized neural network agents coordinated by an Arbiter, with a **stunning fullscreen 3D interface** that provides a realistic chess experience with beautiful graphics, wood textures, and immersive gameplay.
 
 ## ✨ Features
 
-### 🎮 Interactive Gameplay
-- **Visual Chess Pieces**: Actual geometric chess pieces (not text placeholders!)
-- **Drag & Drop**: Intuitive piece movement with mouse
-- **Move Highlighting**: Click any piece to see all legal moves highlighted with blue circles
-- **Real-time Feedback**: Move history, turn indicators, and game status
+### 🎮 Fullscreen 3D Gameplay Experience
+- **Fullscreen Mode**: Auto-detects your native screen resolution for immersive gameplay
+- **3D Realistic Pieces**: Beautiful chess pieces with gradient shading, shadows, and depth effects
+- **Wood Grain Board**: Realistic wood-textured chess board with grain patterns and frame
+- **Professional Lighting**: Shading and highlights create authentic 3D appearance
+- **Drag & Drop**: Smooth, intuitive piece movement with visual feedback
+- **Move Highlighting**: Click any piece to see legal moves with glowing blue circles
+- **Adaptive Scaling**: Board and pieces scale perfectly to any screen size
+- **Real-time Feedback**: Large, clear move history, turn indicators, and game status
 
 ### 🤖 Multi-Agent AI System
 - **Three Specialized Agents**:
@@ -98,11 +102,11 @@ Select Game Mode:
 
 | Key/Action | Function |
 |------------|----------|
-| **Click** a piece | Show all legal moves for that piece |
-| **Drag & Drop** | Move pieces by dragging them |
+| **Click** a piece | Show all legal moves for that piece with glowing highlights |
+| **Drag & Drop** | Move pieces by dragging them across the board |
 | **U** | Undo the last move (undoes 2 moves in Human vs AI) |
 | **R** | Reset the game to starting position |
-| **ESC** | Quit the game |
+| **ESC or F11** | Exit fullscreen mode and quit the game |
 
 ## 📂 Project Structure
 

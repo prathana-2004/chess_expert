@@ -5,7 +5,7 @@ import sys
 import os
 
 from engine.chess_core import ChessGame
-from gui.pygame_interface import ChessGUI
+from gui.fullscreen_chess_gui import FullscreenChessGUI
 from agents.pawn_agent import PawnAgent
 from agents.king_queen_agent import KingQueenAgent
 from agents.rook_knight_bishop_agent import RookKnightBishopAgent
@@ -13,9 +13,9 @@ from arbiter.coordinator import Arbiter
 from rl.training import RLTrainer
 
 class MultiAgentChessGame:
-    def __init__(self, mode="human_vs_ai", human_color=chess.WHITE):
+    def __init__(self, mode="human_vs_ai", human_color=chess.WHITE, fullscreen=True):
         self.chess_game = ChessGame()
-        self.gui = ChessGUI()
+        self.gui = FullscreenChessGUI(fullscreen=fullscreen)
         
         self.pawn_agent = PawnAgent()
         self.king_queen_agent = KingQueenAgent()
@@ -82,7 +82,7 @@ class MultiAgentChessGame:
                 self.running = False
             
             elif event.type == pygame.KEYDOWN:
-                if event.key == pygame.K_ESCAPE:
+                if event.key == pygame.K_ESCAPE or event.key == pygame.K_F11:
                     self.running = False
                 elif event.key == pygame.K_r:
                     self.chess_game.reset()

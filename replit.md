@@ -10,9 +10,11 @@ A comprehensive final-year project that implements an interactive chess AI syste
 - **Research Application**: Suitable for academic projects and research
 
 ## Current State
-✅ **Fully Functional**
+✅ **Fully Functional - Fullscreen 3D Experience**
+- **Fullscreen 3D interface** with auto-detected native resolution
+- **Realistic 3D chess pieces** with gradient shading, shadows, and depth effects
+- **Wood-textured board** with realistic grain patterns and decorative frame
 - Complete chess engine with python-chess integration
-- Interactive Pygame GUI with actual piece graphics (no text placeholders)
 - Three specialized AI agents with neural networks
 - Arbiter coordinator for multi-agent decision making
 - Stockfish integration for move evaluation
@@ -20,7 +22,16 @@ A comprehensive final-year project that implements an interactive chess AI syste
 - Human vs AI and AI vs AI game modes
 
 ## Recent Changes
-- **October 24, 2025**: Complete project implementation with visual chess pieces
+- **October 24, 2025 (Latest)**: Fullscreen 3D visual transformation
+  - Implemented fullscreen mode with native resolution auto-detection
+  - Created realistic 3D-style piece renderer with shading and gradients
+  - Added wood grain textured board with realistic appearance
+  - Implemented adaptive scaling for any screen size
+  - Enhanced visual effects: shadows, highlights, glowing move indicators
+  - Fixed RNG contamination bug (using local Random instance for textures)
+  - Updated all controls for fullscreen experience (ESC/F11 to exit)
+  
+- **October 24, 2025**: Initial complete project implementation
   - Replaced text placeholders with geometric piece renderings
   - Implemented drag-and-drop piece movement
   - Added legal move highlighting with visual circles
@@ -36,7 +47,8 @@ A comprehensive final-year project that implements an interactive chess AI syste
    - `stockfish_eval.py`: Position evaluation and move scoring
 
 2. **GUI** (`gui/`)
-   - `pygame_interface.py`: Interactive visual interface with piece rendering and move highlighting
+   - `fullscreen_chess_gui.py`: Fullscreen 3D interface with realistic wood textures and adaptive scaling
+   - `pygame_interface.py`: Original 2D interface (deprecated)
 
 3. **Agents** (`agents/`)
    - `pawn_agent.py`: Specializes in pawn movements
@@ -51,7 +63,8 @@ A comprehensive final-year project that implements an interactive chess AI syste
    - `reward_functions.py`: Reward calculation for agent learning
 
 6. **Assets** (`assets/`)
-   - `piece_renderer.py`: Chess piece graphics rendering system
+   - `realistic_piece_renderer.py`: 3D-style chess pieces with shading and gradients
+   - `piece_renderer.py`: Original simple geometric pieces (deprecated)
 
 ## How to Run
 
@@ -74,11 +87,11 @@ A comprehensive final-year project that implements an interactive chess AI syste
    ```
 
 ## Game Controls
-- **Click** a piece to see legal moves highlighted
-- **Drag and Drop** pieces to move them
+- **Click** a piece to see legal moves highlighted with glowing circles
+- **Drag and Drop** pieces to move them across the board
 - **U** key: Undo last move
 - **R** key: Reset game
-- **ESC** key: Quit
+- **ESC or F11** key: Exit fullscreen and quit
 
 ## Features
 
