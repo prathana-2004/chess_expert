@@ -1,0 +1,65 @@
+{
+  "game_schema": {
+    "description": "Multi-Agent Chess Game Data Structure",
+    "version": "1.0",
+    "entities": {
+      "game": {
+        "id": "string",
+        "mode": "string (human_vs_ai | ai_vs_ai | training)",
+        "start_time": "timestamp",
+        "end_time": "timestamp",
+        "result": "string",
+        "moves": "array of move objects",
+        "fen_history": "array of FEN strings"
+      },
+      "move": {
+        "move_number": "integer",
+        "uci": "string",
+        "san": "string",
+        "piece": "string",
+        "from_square": "string",
+        "to_square": "string",
+        "is_capture": "boolean",
+        "is_check": "boolean",
+        "is_checkmate": "boolean",
+        "agent_decision": {
+          "proposals": "array of agent proposals",
+          "selected_agent": "string",
+          "evaluation_score": "float"
+        }
+      },
+      "agent_proposal": {
+        "agent_name": "string",
+        "move": "string (UCI)",
+        "piece_type": "string",
+        "confidence": "float"
+      },
+      "agent_statistics": {
+        "pawn_agent": {
+          "proposals": "integer",
+          "selected": "integer",
+          "success_rate": "float"
+        },
+        "king_queen_agent": {
+          "proposals": "integer",
+          "selected": "integer",
+          "success_rate": "float"
+        },
+        "rook_knight_bishop_agent": {
+          "proposals": "integer",
+          "selected": "integer",
+          "success_rate": "float"
+        }
+      },
+      "training_session": {
+        "session_id": "string",
+        "num_episodes": "integer",
+        "total_reward": "float",
+        "average_reward": "float",
+        "loss_metrics": "object",
+        "win_rate": "float",
+        "timestamp": "timestamp"
+      }
+    }
+  }
+}
