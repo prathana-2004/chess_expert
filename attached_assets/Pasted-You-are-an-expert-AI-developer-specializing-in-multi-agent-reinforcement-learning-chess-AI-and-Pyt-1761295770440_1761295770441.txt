@@ -1,0 +1,161 @@
+You are an expert AI developer specializing in multi-agent reinforcement learning, chess AI, and Python-based educational game development.
+
+Build a complete, modular, and executable final-year project titled:
+
+🎓 “Arbitrated Multi-Agent Chess System with Reinforcement Learning and Visual Move Assistance”
+
+🧠 Project Description
+
+Develop a multi-agent chess AI where three specialized agents — Pawn Agent, King & Queen Agent, and Rook/Bishop/Knight Agent — propose moves independently.
+A central Arbiter coordinates and finalizes moves based on legality, reinforcement learning feedback, and Stockfish evaluations.
+
+The system includes a Pygame-based GUI that highlights all possible legal moves when a player clicks a piece — making it an interactive, educational chess AI for learners.
+
+🔍 Problem Statement
+
+Conventional chess engines rely on centralized AI and offer limited interactivity.
+This project distributes intelligence among specialized agents coordinated by an Arbiter, while a GUI visualizes legal moves to enhance beginner engagement.
+
+🎯 Objectives
+
+Implement three role-based agents trained via reinforcement learning.
+
+Design an Arbiter to resolve conflicts and finalize a unified move.
+
+Integrate Stockfish to score and reward agent proposals.
+
+Build a Pygame GUI that:
+
+Detects piece clicks,
+
+Highlights all legal moves,
+
+Updates board state visually.
+
+Provide interactive gameplay and learning experience for users.
+
+⚙ Methodology (Simplified)
+
+1. Input:
+
+Human moves (via GUI click)
+
+AI proposals from each agent
+
+2. Processing:
+
+Use python-chess for board and move validation
+
+Each agent proposes a move using its policy model
+
+Arbiter collects proposals, checks legality, consults Stockfish, and selects best
+
+3. Output:
+
+Final move displayed on Pygame GUI
+
+Highlight all possible moves when user clicks a piece
+
+🧱 Folder Structure
+/multi_agent_chess
+├── agents/
+│   ├── pawn_agent.py
+│   ├── king_queen_agent.py
+│   ├── rook_knight_bishop_agent.py
+├── arbiter/
+│   ├── coordinator.py
+├── engine/
+│   ├── chess_core.py
+│   ├── stockfish_eval.py
+├── gui/
+│   ├── pygame_interface.py   # move highlighting logic
+├── rl/
+│   ├── training.py
+│   ├── reward_functions.py
+├── entities/
+│   ├── Game.json
+├── main.py
+└── requirements.txt
+
+💡 Move Highlight Logic (in pygame_interface.py)
+import chess
+import pygame
+
+def highlight_moves(screen, board, selected_square):
+    """Highlights all legal moves from a selected square."""
+    moves = [move for move in board.legal_moves if move.from_square == selected_square]
+    for move in moves:
+        row = 7 - chess.square_rank(move.to_square)
+        col = chess.square_file(move.to_square)
+        pygame.draw.circle(screen, (0, 180, 255), (col * 80 + 40, row * 80 + 40), 10)
+
+
+✅ This visually assists beginners by showing possible destinations for each clicked piece.
+
+🧰 Tech Stack
+
+Language: Python 3.10+
+Libraries:
+python-chess, pygame, torch, stable-baselines3, stockfish, numpy, pandas, matplotlib
+
+📊 Deliverables
+
+Full modular source code
+
+Executable Pygame GUI with move highlighting
+
+Three AI agents + central Arbiter
+
+Stockfish integration for move scoring
+
+RL training with Stable Baselines3
+
+Game.json schema for data structure
+
+Complete project report (abstract, architecture, results)
+
+🧪 Testing & Results
+
+Include:
+
+Game logs (AI vs Human)
+
+RL training curves (win rate, conflict resolution)
+
+Highlight demo for piece moves
+
+Agent cooperation and arbitration examples
+
+🧩 Development Flow (Safe for Generation)
+
+⚙ Generate each step separately to avoid hitting token limits:
+
+1️⃣ Generate main.py
+2️⃣ Generate /gui/pygame_interface.py
+3️⃣ Generate /engine/chess_core.py
+4️⃣ Generate /arbiter/coordinator.py
+5️⃣ Generate /agents/*.py
+6️⃣ Generate /engine/stockfish_eval.py
+7️⃣ Generate /rl/training.py and /rl/reward_functions.py
+8️⃣ Generate /entities/Game.json
+9️⃣ Generate requirements.txt
+🔟 Generate a final report summary
+
+Each file should be created using:
+
+"Continue from previous step: Generate code for <file>"
+
+🎯 Final Goal
+
+Produce a research-grade chess AI system that demonstrates:
+
+🧩 Multi-Agent Coordination
+
+🧠 Reinforcement Learning Arbitration
+
+👁 Visual Move Assistance for Beginners
+
+📊 Performance Evaluation and Training Insights
+
+✅ Output:
+A fully functional, modular Python project with GUI interactivity and educational reinforcement learning chess gameplay.
