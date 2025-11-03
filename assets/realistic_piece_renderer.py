@@ -1,14 +1,18 @@
 import pygame
 import chess
 import math
+import random
+import os
 
 class RealisticPieceRenderer:
     """Renders 3D-style chess pieces with shading, gradients, and realistic effects."""
     
     def __init__(self, square_size=100):
         self.square_size = square_size
-        self.piece_size = int(square_size * 0.85)
+        self.piece_size = int(square_size * 0.9)
         self.cache = {}
+        self.assets_dir = os.path.join(os.path.dirname(__file__), 'pieces')
+        self.light_dir = (-1, -1)  # up-left light for directional shadow
         
     def draw_piece(self, surface, piece, x, y):
         """Draw a realistic 3D chess piece."""
@@ -46,6 +50,12 @@ class RealisticPieceRenderer:
     
     def _create_piece_surface(self, piece):
         """Create a realistic 3D surface for the piece."""
+        img = self._try_load_image(piece)
+        if img is not None:
+            surface = pygame.Surface((self.piece_size, self.piece_size), pygame.SRCALPHA)
+            surface.blit(img, (0, 0))
+            self._add_directional_shadow(surface, piece.color == chess.WHITE)
+            return surface
         surface = pygame.Surface((self.piece_size, self.piece_size), pygame.SRCALPHA)
         center_x = self.piece_size // 2
         center_y = self.piece_size // 2
@@ -79,6 +89,26 @@ class RealisticPieceRenderer:
         self._add_shadow(surface, is_white)
         
         return surface
+
+    def _try_load_image(self, piece):
+        code_map = {
+            chess.PAWN: 'p', chess.KNIGHT: 'n', chess.BISHOP: 'b',
+            chess.ROOK: 'r', chess.QUEEN: 'q', chess.KING: 'k'
+        }
+        prefix = 'w' if piece.color == chess.WHITE else 'b'
+        code = code_map.get(piece.piece_type)
+        if code is None:
+            return None
+        filename = f"{prefix}{code}.png"
+        path = os.path.join(self.assets_dir, filename)
+        if not os.path.exists(path):
+            return None
+        try:
+            img = pygame.image.load(path).convert_alpha()
+            img = pygame.transform.smoothscale(img, (self.piece_size, self.piece_size))
+            return img
+        except Exception:
+            return None
     
     def _add_shadow(self, surface, is_white):
         """Add a ground shadow beneath the piece."""
@@ -283,6 +313,50 @@ class RealisticPieceRenderer:
         pygame.draw.rect(surface, highlight, v_bar, border_radius=2)
         pygame.draw.rect(surface, color, h_bar.inflate(-2, -1), border_radius=1)
         pygame.draw.rect(surface, color, v_bar.inflate(-1, -2), border_radius=1)
+    
+    def _apply_texture(self, surface, is_white):
+        w, h = surface.get_size()
+        tex = pygame.Surface((w, h), pygame.SRCALPHA)
+        rng = random.Random(1234 if is_white else 5678)
+        dots = max(80, (w * h) // 60)
+        for _ in range(dots):
+            x = rng.randrange(w)
+            y = rng.randrange(h)
+            if is_white:
+                c = (255, 255, 255, rng.randrange(10, 22))
+            else:
+                base = rng.randrange(40, 70)
+                c = (base, base - 5, base - 8, rng.randrange(14, 28))
+            tex.set_at((x, y), c)
+        surface.blit(tex, (0, 0))
+
+    def _add_rim_light(self, surface, is_white):
+        w, h = surface.get_size()
+        ring = pygame.Surface((w, h), pygame.SRCALPHA)
+        color = (255, 255, 255, 70) if is_white else (180, 160, 140, 60)
+        rx = int(w * 0.12)
+        ry = int(h * 0.10)
+        rw = int(w * 0.76)
+        rh = int(h * 0.45)
+        pygame.draw.ellipse(ring, color, (rx, ry, rw, rh), 2)
+        surface.blit(ring, (0, 0))
+    
+    def _add_directional_shadow(self, surface, is_white):
+        # softer, offset shadow based on a directional light
+        w, h = surface.get_size()
+        shadow = pygame.Surface((w, h), pygame.SRCALPHA)
+        dx, dy = self.light_dir
+        offset_x = int(-dx * 4)
+        offset_y = int(-dy * 6)
+        alpha = 60 if is_white else 80
+        for i in range(6):
+            a = max(0, alpha - i * 10)
+            pygame.draw.ellipse(
+                shadow,
+                (0, 0, 0, a),
+                (offset_x - i, h - h // 6 + offset_y + i, w, h // 6),
+            )
+        surface.blit(shadow, (0, 0))
     
     def _blend_color(self, color1, color2, factor):
         """Blend two colors based on factor (0-1)."""

@@ -3,12 +3,24 @@ import random
 from engine.stockfish_eval import StockfishEvaluator
 
 class Arbiter:
-    def __init__(self, agents, use_stockfish=False, stockfish_path=None):
+    def __init__(self, agents, use_stockfish=False, stockfish_path=None, difficulty: str = "medium"):
         self.agents = agents
         self.evaluator = StockfishEvaluator(stockfish_path) if use_stockfish else StockfishEvaluator()
         self.decision_log = []
         self.agent_stats = {agent.name: {'proposals': 0, 'selected': 0} for agent in agents}
+        self.use_stockfish = use_stockfish
+        self.difficulty = difficulty.lower()
+        self.depth = self._map_difficulty_to_depth(self.difficulty)
         
+    def _map_difficulty_to_depth(self, difficulty: str) -> int:
+        mapping = {
+            'easy': 1,
+            'medium': 2,
+            'hard': 3,
+            'extreme': 4,
+        }
+        return mapping.get(difficulty, 2)
+
     def collect_proposals(self, board):
         """Collect move proposals from all agents."""
         proposals = []
@@ -27,6 +39,23 @@ class Arbiter:
     
     def select_best_move(self, board, proposals):
         """Select the best move from proposals using evaluation."""
+        # In higher difficulties, rely on engine/minimax across all legal moves for stronger play
+        if self.depth >= 2:
+            engine_move = self.evaluator.get_best_move_with_depth(board, depth=self.depth)
+            # Independently determine which proposal would have been picked for stats
+            best_prop = None
+            best_score = None
+            if proposals:
+                for proposal in proposals:
+                    score = self.evaluator.evaluate_move(board, proposal['move'])
+                    if best_score is None or (board.turn == chess.WHITE and score > best_score) or (board.turn == chess.BLACK and score < best_score):
+                        best_score = score
+                        best_prop = proposal
+                if best_prop:
+                    self.agent_stats[best_prop['agent']]['selected'] += 1
+            if engine_move:
+                return engine_move, "Arbiter"
+        
         if not proposals:
             legal_moves = list(board.legal_moves)
             if legal_moves:
@@ -72,3 +101,7 @@ class Arbiter:
         """Reset statistics."""
         self.agent_stats = {agent.name: {'proposals': 0, 'selected': 0} for agent in self.agents}
         self.decision_log = []
+
+    def get_last_decision(self):
+        """Return the last decision made by the arbiter, or None."""
+        return self.decision_log[-1] if self.decision_log else None
